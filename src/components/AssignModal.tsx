@@ -8,7 +8,7 @@ interface AssignModalProps {
   onClose: () => void
   disaster?: DisasterReport
   robots: Robot[]
-  onConfirm: (disaster: DisasterReport, robots: Robot[]) => Task[]
+  onConfirm: (disaster: DisasterReport, robots: Robot[]) => Task[] | Promise<Task[]>
 }
 
 const AssignModal: React.FC<AssignModalProps> = ({

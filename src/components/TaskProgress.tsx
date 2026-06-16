@@ -1,12 +1,13 @@
 import React from 'react'
-import type { Task } from '../types'
+import type { Task, TaskUpdate } from '../types'
 import { SKILL_NAMES } from '../data/mockData'
 
 interface TaskProgressProps {
   tasks: Task[]
+  onUpdateTask?: (task: Task) => void
 }
 
-const TaskProgress: React.FC<TaskProgressProps> = ({ tasks }) => {
+const TaskProgress: React.FC<TaskProgressProps> = ({ tasks, onUpdateTask }) => {
   const sortedTasks = [...tasks].sort((a, b) => {
     const statusOrder = { in_progress: 0, assigned: 1, pending: 2, completed: 3, cancelled: 4 }
     return statusOrder[a.status] - statusOrder[b.status]
@@ -36,6 +37,7 @@ const TaskProgress: React.FC<TaskProgressProps> = ({ tasks }) => {
       {sortedTasks.map(task => {
         const statusConf = getStatusConfig(task.status)
         const latestUpdate = task.updates[task.updates.length - 1]
+        const canUpdate = task.status !== 'completed' && task.status !== 'cancelled'
 
         return (
           <div
@@ -83,13 +85,22 @@ const TaskProgress: React.FC<TaskProgressProps> = ({ tasks }) => {
                 <div className="text-[9px] text-cyan-500/40 mt-1">{latestUpdate.time}</div>
               </div>
             )}
-            {task.updates.length > 1 && (
-              <div className="mt-2 pt-2 border-t border-cyber-border/20 text-center">
-                <button className="text-[10px] text-cyan-500 hover:text-cyan-400 transition-colors">
-                  查看全部 {task.updates.length} 条进展 →
+            <div className="mt-2 pt-2 border-t border-cyber-border/20 flex items-center justify-between">
+              <span className="text-[10px] text-cyan-500/50">
+                共 {task.updates.length} 条进展
+              </span>
+              {canUpdate && onUpdateTask && (
+                <button
+                  onClick={() => onUpdateTask(task)}
+                  className="text-[10px] text-cyan-400 hover:text-cyan-300 transition-colors flex items-center gap-1"
+                >
+                  <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                  </svg>
+                  回传进展
                 </button>
-              </div>
-            )}
+              )}
+            </div>
           </div>
         )
       })}
