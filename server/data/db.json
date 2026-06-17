@@ -42,14 +42,15 @@
         "obstacle_breaking",
         "medical_aid"
       ],
-      "status": "idle",
+      "status": "working",
       "batteryLevel": 64,
       "location": {
         "lat": 43.87192256893616,
         "lng": 106.65685389854558,
         "address": "陕西省西安市"
       },
-      "deployDate": "2026-03-07"
+      "deployDate": "2026-03-07",
+      "currentTaskId": "TASK-1781622626350-4cl7"
     },
     {
       "id": "ROB-0004",
@@ -1072,7 +1073,7 @@
         "obstacle_breaking",
         "communication"
       ],
-      "gap": 3
+      "gap": 2
     },
     {
       "id": "DIS-1781590401020-3",
@@ -1271,6 +1272,23 @@
     }
   ],
   "tasks": [
+    {
+      "id": "TASK-1781622626350-4cl7",
+      "disasterId": "DIS-1781590663025",
+      "robotId": "ROB-0003",
+      "type": "search_rescue",
+      "status": "assigned",
+      "assignedAt": "2026-06-16 23:10:26",
+      "progress": 0,
+      "updates": [
+        {
+          "id": "UPD-1781622626350-hkobo9",
+          "time": "2026-06-16 23:10:26",
+          "content": "任务已派遣，机器人 救援者-003 正在前往现场",
+          "type": "info"
+        }
+      ]
+    },
     {
       "id": "TASK-00001",
       "disasterId": "DIS-1781590401020-3",

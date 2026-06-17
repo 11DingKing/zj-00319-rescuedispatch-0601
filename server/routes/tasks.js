@@ -29,8 +29,21 @@ router.post('/', (req, res) => {
   if (!robot) {
     return res.status(404).json({ error: '机器人不存在' });
   }
-  if (robot.currentTaskId && robot.status === 'working') {
-    return res.status(400).json({ error: '机器人正在执行任务，无法同时派往两个现场' });
+  
+  const activeTask = data.tasks.find(t => 
+    t.robotId === robotId && 
+    ['pending', 'assigned', 'in_progress'].includes(t.status)
+  );
+  if (robot.currentTaskId || activeTask) {
+    const taskId = robot.currentTaskId || activeTask?.id;
+    const disaster = data.disasters.find(d => d.id === (activeTask?.disasterId || ''));
+    const location = disaster?.location?.address || '未知现场';
+    return res.status(409).json({ 
+      error: `机器人 ${robot.name} 已被派往 ${location}，同一时间只能执行一个任务`,
+      robotId: robot.id,
+      currentTaskId: taskId,
+      disasterLocation: location
+    });
   }
   
   const taskId = `TASK-${Date.now()}-${Math.random().toString(36).substr(2, 4)}`;
